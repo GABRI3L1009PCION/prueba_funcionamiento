@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Empleados | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        .form-contenedor {
+            max-width: 900px;
+            margin: 2rem auto;
+            display: none;
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 200, 0.3);
+        }
+
+        .form-contenedor h3 {
+            color: #ff00c8;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-contenedor form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .form-contenedor input,
+        .form-contenedor select {
+            padding: 0.5rem;
+            border-radius: 10px;
+            border: none;
+            width: 200px;
+        }
+
+        .empleado-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .empleado-card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .empleado-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+            object-fit: cover;
+        }
+
+        .empleado-card h4 {
+            color: #00ffe7;
+            margin: 0.5rem 0;
+        }
+
+        .empleado-card small {
+            display: block;
+            color: #ff00c8;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .crear-btn {
+            display: inline-block;
+            margin: 2rem auto 0;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .crear-btn:hover {
+            background: linear-gradient(45deg, #00c9ff, #ff47cb);
+        }
+
+        #alertaCustom {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            color: #000;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 0, 200, 0.5);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">⚙️ <span>BIKECONTROL</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-admin.html">Panel Admin</a>
+            <a href="#" onclick="cerrarSesion()" style="color: red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h2>👥 <span style="color: #00ffe7;">Empleados Registrados</span></h2>
+
+        <div class="empleado-grid" id="empleadoGrid">
+            <!-- Tarjetas dinámicas -->
+        </div>
+
+        <button class="crear-btn" onclick="document.querySelector('.form-contenedor').style.display='block'">
+            ➕ Crear nuevo usuario
+        </button>
+
+        <div class="form-contenedor">
+            <h3>Registrar nuevo usuario</h3>
+            <form id="form-registro-empleado">
+                <input type="text" placeholder="Nombre completo" required />
+                <input type="email" placeholder="Correo electrónico" required />
+                <select required>
+                    <option value="">Selecciona rol</option>
+                    <option value="empleado">Empleado</option>
+                    <option value="mecanico">Mecánico</option>
+                </select>
+                <input type="text" placeholder="Sucursal" required />
+                <input type="password" placeholder="Contraseña" required />
+                <input type="file" id="fotoEmpleado" accept="image/*" />
+                <button type="submit" class="cta-button">Crear Usuario</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="alertaCustom">Usuario registrado exitosamente.</div>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        function mostrarAlerta(mensaje) {
+            const alerta = document.getElementById("alertaCustom");
+            alerta.textContent = mensaje;
+            alerta.style.display = "block";
+            setTimeout(() => {
+                alerta.style.display = "none";
+            }, 3000);
+        }
+
+        function agregarTarjetaEmpleado(nombre, rol, sucursal, imagenBase64) {
+            const grid = document.getElementById("empleadoGrid");
+
+            const card = document.createElement("div");
+            card.classList.add("empleado-card");
+
+            card.innerHTML = `
+        <img src="${imagenBase64}" alt="Empleado" />
+        <small>👤 Empleado</small>
+        <h4>${nombre}</h4>
+        <p>Rol: ${rol}<br>Sucursal: ${sucursal}</p>
+      `;
+
+            grid.appendChild(card);
+        }
+
+        document.getElementById("form-registro-empleado").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const nombre = this.querySelector('input[placeholder="Nombre completo"]').value;
+            const correo = this.querySelector('input[placeholder="Correo electrónico"]').value;
+            const rol = this.querySelector('select').value;
+            const sucursal = this.querySelector('input[placeholder="Sucursal"]').value;
+            const contrasena = this.querySelector('input[placeholder="Contraseña"]').value;
+            const fotoInput = document.getElementById("fotoEmpleado");
+
+            if (fotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const base64Image = event.target.result;
+                    agregarTarjetaEmpleado(nombre, rol, sucursal, base64Image);
+                };
+                reader.readAsDataURL(fotoInput.files[0]);
+            } else {
+                agregarTarjetaEmpleado(nombre, rol, sucursal, "assets/images/default-avatar.png");
+            }
+
+            mostrarAlerta("Usuario registrado exitosamente.");
+            this.reset();
+            document.querySelector(".form-contenedor").style.display = "none";
+        });
+    </script>
+</body>
+
+</html>

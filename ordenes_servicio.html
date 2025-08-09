@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de Servicio | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .ordenes-container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .ordenes-container h2 {
+            text-align: center;
+            color: #00ffe7;
+            margin-bottom: 1rem;
+        }
+
+        .btn-nueva-orden {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .formulario-orden {
+            display: none;
+            background: #0f0f1c;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .formulario-orden input,
+        .formulario-orden textarea,
+        .formulario-orden select {
+            width: 100%;
+            padding: 0.6rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+            padding: 0.75rem;
+        }
+
+        td {
+            padding: 0.75rem;
+            color: #fff;
+            border-bottom: 1px solid #333;
+        }
+
+        .estado-pendiente {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .estado-proceso {
+            color: #00ccff;
+            font-weight: bold;
+        }
+
+        .estado-finalizada {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .acciones button {
+            padding: 0.3rem 0.6rem;
+            border: none;
+            margin: 0 3px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ver {
+            background-color: #00ffe7;
+        }
+
+        .eliminar {
+            background-color: #ff0066;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🛠️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-admin.html">Panel Admin</a>
+            <a href="#" onclick="cerrarSesion()" style="color: red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="ordenes-container">
+            <h2>🛠️ Órdenes de Servicio</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Problema</th>
+                        <th>Estado</th>
+                        <th>Asignado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaOrdenes">
+                    <!-- generado por JS -->
+                </tbody>
+            </table>
+
+            <button class="btn-nueva-orden" onclick="toggleFormulario()">➕ Nueva Orden</button>
+
+            <div class="formulario-orden" id="formOrden">
+                <input type="text" id="cliente" placeholder="Nombre del Cliente" required>
+                <input type="date" id="fecha" required>
+                <textarea id="problema" placeholder="Descripción del problema"></textarea>
+                <select id="estado">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="Finalizada">Finalizada</option>
+                </select>
+                <input type="text" id="asignado" placeholder="Asignado a...">
+                <button class="cta-button" onclick="agregarOrden()">Guardar Orden</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        const ordenes = [
+            { codigo: "ORD-001", cliente: "Carlos Ramírez", fecha: "2025-05-25", problema: "Cadena suelta", estado: "Pendiente", asignado: "Luis" },
+            { codigo: "ORD-002", cliente: "Ana Torres", fecha: "2025-05-26", problema: "Frenos desgastados", estado: "En proceso", asignado: "Marco" },
+            { codigo: "ORD-003", cliente: "David López", fecha: "2025-05-27", problema: "Cambio de neumático", estado: "Finalizada", asignado: "Lucía" },
+        ];
+
+        function renderizarOrdenes() {
+            const tbody = document.getElementById("tablaOrdenes");
+            tbody.innerHTML = "";
+
+            ordenes.forEach((o, i) => {
+                const clase = o.estado === "Pendiente" ? "estado-pendiente" :
+                    o.estado === "En proceso" ? "estado-proceso" : "estado-finalizada";
+
+                tbody.innerHTML += `
+          <tr>
+            <td>${o.codigo}</td>
+            <td>${o.cliente}</td>
+            <td>${o.fecha}</td>
+            <td>${o.problema}</td>
+            <td class="${clase}">${o.estado}</td>
+            <td>${o.asignado}</td>
+            <td class="acciones">
+              <button class="ver" onclick="alert('Ver orden: ${o.codigo}')">👁</button>
+              <button class="eliminar" onclick="eliminarOrden(${i})">🗑</button>
+            </td>
+          </tr>
+        `;
+            });
+        }
+
+        function agregarOrden() {
+            const cliente = document.getElementById("cliente").value;
+            const fecha = document.getElementById("fecha").value;
+            const problema = document.getElementById("problema").value;
+            const estado = document.getElementById("estado").value;
+            const asignado = document.getElementById("asignado").value;
+            const codigo = `ORD-${String(ordenes.length + 1).padStart(3, '0')}`;
+
+            if (!cliente || !fecha || !problema || !estado || !asignado) {
+                alert("Por favor, completa todos los campos.");
+                return;
+            }
+
+            ordenes.push({ codigo, cliente, fecha, problema, estado, asignado });
+            renderizarOrdenes();
+            document.getElementById("formOrden").reset();
+            toggleFormulario();
+        }
+
+        function eliminarOrden(index) {
+            if (confirm("¿Seguro que deseas eliminar esta orden?")) {
+                ordenes.splice(index, 1);
+                renderizarOrdenes();
+            }
+        }
+
+        function toggleFormulario() {
+            const form = document.getElementById("formOrden");
+            form.style.display = form.style.display === "block" ? "none" : "block";
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        window.onload = () => renderizarOrdenes();
+    </script>
+</body>
+
+</html>

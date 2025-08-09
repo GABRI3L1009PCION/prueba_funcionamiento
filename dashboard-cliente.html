@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body.dark-theme {
+            background: #0f0f1c;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1a1a2e;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .logo span {
+            font-weight: 700;
+            color: #00ffe7;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #00ffe7;
+        }
+
+        .dashboard {
+            text-align: center;
+            padding: 2rem;
+            min-height: 70vh;
+        }
+
+        .dashboard h2 {
+            color: #00ffe7;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 1.5rem;
+            width: 250px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #00ffe7;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            color: #fff;
+        }
+
+        ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #0f0f1c;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid #00ffe7;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: #ccc;
+            margin: 0.3rem;
+            font-size: 14px;
+        }
+
+        footer p:last-child {
+            color: #00ffe7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🚴‍♂️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="#">Servicios</a>
+            <a href="#">Agendar</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h2>Bienvenido, Cliente</h2>
+        <div class="dashboard-buttons">
+            <div class="card">
+                <h3>Crear Cotización</h3>
+                <a href="crear_cotizacion.html" class="cta-button">Nueva Cotización</a>
+            </div>
+            <div class="card">
+                <h3>Ver Citas Agendadas</h3>
+                <a href="citas_agendadas.html" class="cta-button">Mis Citas</a>
+            </div>
+            <div class="card">
+                <h3>Historial de Servicios</h3>
+                <a href="historial_servicios.html" class="cta-button">Ver Historial</a>
+            </div>
+            <div class="card">
+                <h3>Descargar Facturas</h3>
+                <a href="descargar_facturas.html" class="cta-button">Facturas</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

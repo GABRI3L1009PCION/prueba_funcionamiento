@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de Servicio | Mecánico</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .contenido {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #1a1a2e;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+        }
+
+        h2 {
+            color: #00ffe7;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .orden {
+            background: #0f0f1c;
+            border: 1px solid #00ffe7;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            color: #fff;
+        }
+
+        .orden h3 {
+            color: #ff00c8;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-detalles {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            color: #000;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #0f0f1c;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid #00ffe7;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: #ccc;
+            margin: 0.3rem;
+            font-size: 14px;
+        }
+
+        footer p:last-child {
+            color: #00ffe7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🔧 <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-mecanico.html">Inicio</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <h2>📋 Órdenes de Servicio</h2>
+
+        <div class="orden">
+            <h3>Orden #145 - Cambio de frenos</h3>
+            <p>Fecha asignada: 28/05/2025</p>
+            <p>Cliente: Daniel Rojas</p>
+            <p>Prioridad: Alta</p>
+            <button class="btn-detalles">Ver detalles</button>
+        </div>
+
+        <div class="orden">
+            <h3>Orden #146 - Ajuste de cadena</h3>
+            <p>Fecha asignada: 28/05/2025</p>
+            <p>Cliente: Sofía Méndez</p>
+            <p>Prioridad: Media</p>
+            <button class="btn-detalles">Ver detalles</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

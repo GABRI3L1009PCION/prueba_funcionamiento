@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citas Programadas | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        .citas-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .citas-container h2 {
+            text-align: center;
+            color: #00ffe7;
+            margin-bottom: 1rem;
+        }
+
+        .filtros-citas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filtros-citas input[type="date"] {
+            padding: 0.4rem;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .boton-nueva {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+            padding: 0.75rem;
+        }
+
+        td {
+            padding: 0.75rem;
+            color: #fff;
+            border-bottom: 1px solid #333;
+        }
+
+        .estado-confirmada {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .estado-pendiente {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .estado-cancelada {
+            color: #ff4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">📅 <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-admin.html">Panel Admin</a>
+            <a href="#" onclick="cerrarSesion()" style="color: red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="citas-container">
+            <h2>📆 Citas Programadas</h2>
+
+            <div class="filtros-citas">
+                <input type="date" id="fechaInicio" />
+                <input type="date" id="fechaFin" />
+                <button onclick="filtrarCitas()" class="boton-nueva">Filtrar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Teléfono</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Servicio</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCitas">
+                    <!-- Rellenado dinámico -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        const citas = [
+            { cliente: "Andrea Morales", telefono: "55543210", fecha: "2025-05-12", hora: "09:00", servicio: "Mantenimiento", estado: "Confirmada" },
+            { cliente: "Javier Castillo", telefono: "55588899", fecha: "2025-05-13", hora: "14:30", servicio: "Reparación", estado: "Pendiente" },
+            { cliente: "Daniela Ruiz", telefono: "55511122", fecha: "2025-05-14", hora: "11:00", servicio: "Express", estado: "Cancelada" },
+            { cliente: "Gabriel Soto", telefono: "55512345", fecha: "2025-05-16", hora: "15:45", servicio: "Mantenimiento", estado: "Confirmada" }
+        ];
+
+        function renderizarCitas(lista) {
+            const tbody = document.getElementById("tablaCitas");
+            tbody.innerHTML = "";
+
+            lista.forEach(cita => {
+                const claseEstado = cita.estado.toLowerCase();
+                tbody.innerHTML += `
+          <tr>
+            <td>${cita.cliente}</td>
+            <td>${cita.telefono}</td>
+            <td>${cita.fecha}</td>
+            <td>${cita.hora}</td>
+            <td>${cita.servicio}</td>
+            <td class="estado-${claseEstado}">${cita.estado}</td>
+          </tr>
+        `;
+            });
+        }
+
+        function filtrarCitas() {
+            const inicio = document.getElementById("fechaInicio").value;
+            const fin = document.getElementById("fechaFin").value;
+
+            if (!inicio || !fin) {
+                alert("Selecciona un rango de fechas válido.");
+                return;
+            }
+
+            const resultado = citas.filter(c => c.fecha >= inicio && c.fecha <= fin);
+            renderizarCitas(resultado);
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        window.onload = () => renderizarCitas(citas);
+    </script>
+</body>
+
+</html>

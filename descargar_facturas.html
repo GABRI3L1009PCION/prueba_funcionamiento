@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargar Facturas | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .facturas-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .facturas-container h2 {
+            text-align: center;
+            color: #00ffe7;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+            padding: 0.75rem;
+        }
+
+        td {
+            padding: 0.75rem;
+            color: #fff;
+            border-bottom: 1px solid #333;
+        }
+
+        .btn-descargar {
+            padding: 0.3rem 1rem;
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-descargar:hover {
+            background: linear-gradient(45deg, #00c9ff, #ff47cb);
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🧾 <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-cliente.html">Inicio</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="facturas-container">
+        <h2>🧾 Facturas Disponibles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Servicio</th>
+                    <th>Descargar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>25/04/2025</td>
+                    <td>Q150.00</td>
+                    <td>Mantenimiento</td>
+                    <td><button class="btn-descargar">PDF</button></td>
+                </tr>
+                <tr>
+                    <td>10/03/2025</td>
+                    <td>Q300.00</td>
+                    <td>Reparación</td>
+                    <td><button class="btn-descargar">PDF</button></td>
+                </tr>
+                <tr>
+                    <td>15/02/2025</td>
+                    <td>Q80.00</td>
+                    <td>Express</td>
+                    <td><button class="btn-descargar">PDF</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

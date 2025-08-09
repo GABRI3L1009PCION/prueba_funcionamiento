@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Mecánico | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body.dark-theme {
+            background: #0f0f1c;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1a1a2e;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .logo span {
+            font-weight: 700;
+            color: #00ffe7;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #00ffe7;
+        }
+
+        main.dashboard {
+            text-align: center;
+            padding: 2rem;
+            min-height: 70vh;
+        }
+
+        h2 {
+            color: #00ffe7;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 0 15px rgba(255, 0, 200, 0.3);
+            transition: transform 0.3s ease;
+            width: 280px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #00ffe7;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        footer {
+            background-color: #0f0f1c;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid #00ffe7;
+        }
+
+        footer p {
+            color: #ccc;
+            margin: 0.3rem;
+            font-size: 14px;
+        }
+
+        footer p:last-child {
+            color: #00ffe7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🚴‍♂️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="ordenes-servicio-mecanico.html">Mis órdenes</a>
+            <a href="servicios-completados.html">Registrar avance</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h2>👨‍🔧 Panel del Mecánico</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Órdenes de Servicio</h3>
+                <p>Visualiza y administra las órdenes asignadas.</p>
+                <a href="ordenes_servicio_mecanico.html" class="cta-button">Ver Órdenes</a>
+            </div>
+
+            <div class="card">
+                <h3>Servicios Completados</h3>
+                <p>Consulta reparaciones finalizadas recientemente.</p>
+                <a href="servicios_completados.html" class="cta-button">Ver Historial</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

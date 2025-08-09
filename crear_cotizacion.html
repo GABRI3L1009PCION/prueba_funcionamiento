@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Cotización | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .cotizacion-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #1a1a2e;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .cotizacion-container h2 {
+            color: #00ffe7;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        label {
+            color: #00ffe7;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 0.7rem;
+            border-radius: 10px;
+            border: none;
+            background: #0f0f1c;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        input[type="file"] {
+            padding: 0.4rem;
+            background-color: #0f0f1c;
+            color: #fff;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            padding: 0.75rem;
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🚴‍♂️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-cliente.html">Inicio</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="cotizacion-container">
+        <h2>📋 Crear Cotización</h2>
+        <form id="formCotizacion">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
+
+            <label for="telefono">Teléfono de contacto</label>
+            <input type="tel" id="telefono" placeholder="Ej. 5555-5555" required />
+
+            <label for="servicio">Tipo de servicio</label>
+            <select id="servicio" required>
+                <option value="">Selecciona servicio</option>
+                <option value="mantenimiento">Mantenimiento</option>
+                <option value="reparacion">Reparación</option>
+                <option value="inspeccion">Inspección</option>
+            </select>
+
+            <label for="descripcion">Descripción del problema</label>
+            <textarea id="descripcion" placeholder="Describe brevemente el problema de tu bicicleta..." rows="4"
+                required></textarea>
+
+            <label for="imagen">Subir foto del problema (opcional)</label>
+            <input type="file" id="imagen" accept="image/*" />
+
+            <button class="cta-button" type="submit">📨 Enviar Cotización</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("formCotizacion").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Cotización enviada correctamente (modo simulado).");
+        });
+    </script>
+</body>
+
+</html>

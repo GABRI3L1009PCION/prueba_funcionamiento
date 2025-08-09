@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Semanales | Empleado | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .reportes-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #1a1a2e;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        h2 {
+            color: #00ffe7;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+            text-align: center;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+            padding: 0.8rem;
+        }
+
+        td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #333;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            background-color: #0f0f1c;
+            border-top: 2px solid #00ffe7;
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-section input,
+        .filter-section button {
+            padding: 0.6rem;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">🚴‍♂️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-empleado.html">Inicio</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="reportes-container">
+        <h2>📊 Reporte Semanal de Actividades</h2>
+
+        <div class="filter-section">
+            <input type="date" placeholder="Desde">
+            <input type="date" placeholder="Hasta">
+            <button class="cta-button">Filtrar</button>
+            <button class="cta-button">Imprimir</button>
+            <button class="cta-button">Descargar PDF</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Semana</th>
+                    <th>Ventas</th>
+                    <th>Mantenimientos</th>
+                    <th>Reparaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01 - 07 Mayo</td>
+                    <td>Q2,500</td>
+                    <td>18</td>
+                    <td>12</td>
+                </tr>
+                <tr>
+                    <td>08 - 14 Mayo</td>
+                    <td>Q3,200</td>
+                    <td>22</td>
+                    <td>15</td>
+                </tr>
+                <tr>
+                    <td>15 - 21 Mayo</td>
+                    <td>Q1,800</td>
+                    <td>14</td>
+                    <td>8</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td>Total</td>
+                    <td>Q7,500</td>
+                    <td>54</td>
+                    <td>35</td>
+                </tr>
+            </tfoot>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reporte Semanal | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        .reporte-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .reporte-container h2 {
+            text-align: center;
+            color: #00ffe7;
+            margin-bottom: 1rem;
+        }
+
+        .reporte-filtros {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reporte-filtros input {
+            padding: 0.5rem;
+            border-radius: 10px;
+            border: none;
+            width: 200px;
+        }
+
+        .reporte-filtros button {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #00ffe7, #ff00c8);
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+            padding: 0.75rem;
+        }
+
+        td {
+            padding: 0.75rem;
+            color: #fff;
+            border-bottom: 1px solid #333;
+        }
+
+        tbody tr:last-child td {
+            font-weight: bold;
+            background: #1f1f2f;
+            border-top: 2px solid #00ffe7;
+        }
+
+        .icon {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">📈 <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-admin.html">Panel Admin</a>
+            <a href="#" onclick="cerrarSesion()" style="color: red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="reporte-container" id="reporte-content">
+            <h2>📅 Reporte Semanal de Actividades</h2>
+
+            <div class="reporte-filtros">
+                <input type="date" id="fechaInicio" />
+                <input type="date" id="fechaFin" />
+                <button onclick="filtrar()">Filtrar</button>
+                <button onclick="window.print()">🖨 Imprimir</button>
+                <button onclick="descargarPDF()">📄 Descargar PDF</button>
+            </div>
+
+            <table id="tablaReporte">
+                <thead>
+                    <tr>
+                        <th>Semana</th>
+                        <th><span class="icon">💰</span>Ventas</th>
+                        <th><span class="icon">🚲</span>Mantenimientos</th>
+                        <th><span class="icon">🛠️</span>Reparaciones</th>
+                    </tr>
+                </thead>
+                <tbody id="contenidoTabla">
+                    <!-- JS va aquí -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        const datos = [
+            { semana: "01 - 07 Mayo", ventas: 2500, mantenimientos: 18, reparaciones: 12 },
+            { semana: "08 - 14 Mayo", ventas: 3200, mantenimientos: 22, reparaciones: 15 },
+            { semana: "15 - 21 Mayo", ventas: 1800, mantenimientos: 14, reparaciones: 8 },
+        ];
+
+        function cargarTabla() {
+            const tbody = document.getElementById("contenidoTabla");
+            tbody.innerHTML = "";
+
+            let totalVentas = 0, totalMant = 0, totalRep = 0;
+
+            datos.forEach(d => {
+                tbody.innerHTML += `
+          <tr>
+            <td>${d.semana}</td>
+            <td>Q${d.ventas.toLocaleString()}</td>
+            <td>${d.mantenimientos}</td>
+            <td>${d.reparaciones}</td>
+          </tr>
+        `;
+                totalVentas += d.ventas;
+                totalMant += d.mantenimientos;
+                totalRep += d.reparaciones;
+            });
+
+            tbody.innerHTML += `
+        <tr>
+          <td>Total</td>
+          <td>Q${totalVentas.toLocaleString()}</td>
+          <td>${totalMant}</td>
+          <td>${totalRep}</td>
+        </tr>
+      `;
+        }
+
+        function filtrar() {
+            const inicio = document.getElementById("fechaInicio").value;
+            const fin = document.getElementById("fechaFin").value;
+
+            if (!inicio || !fin) {
+                alert("Selecciona fechas válidas para filtrar.");
+                return;
+            }
+
+            alert(`Filtrado desde ${inicio} hasta ${fin} (simulado).`);
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        async function descargarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("📅 Reporte Semanal de Actividades", 20, 20);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(11);
+            let y = 35;
+            doc.text("Semana         Ventas     Mantenimientos     Reparaciones", 20, y);
+            y += 10;
+
+            datos.forEach(d => {
+                doc.text(`${d.semana}      Q${d.ventas}          ${d.mantenimientos}                   ${d.reparaciones}`, 20, y);
+                y += 8;
+            });
+
+            doc.text("Generado por Gabito Dev 🚴‍♂️", 20, y + 15);
+            doc.save("reporte_semanal.pdf");
+        }
+
+        window.onload = cargarTabla;
+    </script>
+</body>
+
+</html>

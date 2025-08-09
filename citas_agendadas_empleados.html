@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citas Agendadas | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .container h2 {
+            color: #00ffe7;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filtros input[type="date"] {
+            padding: 0.5rem;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .table th {
+            background: #00ffe7;
+            padding: 0.75rem;
+            color: #000;
+        }
+
+        .table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #333;
+            color: #fff;
+        }
+
+        .estado-confirmada {
+            color: limegreen;
+            font-weight: bold;
+        }
+
+        .estado-pendiente {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .estado-cancelada {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">📅 <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-empleado.html">Panel</a>
+            <a href="#" onclick="cerrarSesion()" style="color:red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>📅 Citas Agendadas</h2>
+        <div class="filtros">
+            <input type="date" id="fechaInicio">
+            <input type="date" id="fechaFin">
+            <button class="cta-button" onclick="filtrarCitas()">Filtrar</button>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="tablaCitas">
+                <tr>
+                    <td>Andrea Morales</td>
+                    <td>555123456</td>
+                    <td>12/05/2025</td>
+                    <td>09:00 AM</td>
+                    <td>Mantenimiento</td>
+                    <td class="estado-confirmada">Confirmada</td>
+                </tr>
+                <tr>
+                    <td>Javier Castillo</td>
+                    <td>555654321</td>
+                    <td>13/05/2025</td>
+                    <td>02:30 PM</td>
+                    <td>Reparación</td>
+                    <td class="estado-pendiente">Pendiente</td>
+                </tr>
+                <tr>
+                    <td>Daniela Ruiz</td>
+                    <td>555987654</td>
+                    <td>14/05/2025</td>
+                    <td>11:00 AM</td>
+                    <td>Express</td>
+                    <td class="estado-cancelada">Cancelada</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        function filtrarCitas() {
+            const inicio = document.getElementById("fechaInicio").value;
+            const fin = document.getElementById("fechaFin").value;
+
+            if (!inicio || !fin) {
+                alert("Selecciona ambas fechas para filtrar.");
+                return;
+            }
+            alert(`Filtrando citas desde ${inicio} hasta ${fin} (modo simulado).`);
+        }
+    </script>
+</body>
+
+</html>

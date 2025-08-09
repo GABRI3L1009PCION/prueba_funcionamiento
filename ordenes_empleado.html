@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Órdenes del Empleado | 1-Bici</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            background: #0f0f1c;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1a1a2e;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .logo span {
+            color: #00ffe7;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #00ffe7;
+        }
+
+        main {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #00ffe7;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            box-shadow: 0 0 10px #00ffe7;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        th {
+            background: #00ffe7;
+            color: #000;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #1a1a2e;
+        }
+
+        tbody tr:hover {
+            background: #222;
+        }
+
+        footer {
+            background-color: #0f0f1c;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid #00ffe7;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        footer p:last-child {
+            color: #00ffe7;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">🚴‍♂️ <span>1-Bici</span></div>
+        <nav class="nav-links">
+            <a href="dashboard-empleado.html">Inicio</a>
+            <a href="#" onclick="cerrarSesion()" style="color: red;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>📋 Órdenes Asignadas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th># Orden</th>
+                    <th>Cliente</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#145</td>
+                    <td>Sofía R.</td>
+                    <td>Inspección general</td>
+                    <td>En proceso</td>
+                </tr>
+                <tr>
+                    <td>#146</td>
+                    <td>Mateo V.</td>
+                    <td>Cambio de cadena</td>
+                    <td>Pendiente</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 1-Bici. Todos los derechos reservados.</p>
+        <p>Diseñado por Gabito Dev 🚴‍♂️</p>
+    </footer>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>
